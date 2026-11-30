@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANGA DIMENSION • Shōnen Multiverse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Dela+Gothic+One&family=Noto+Sans+JP:wght@700;900&family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="hub">
+  <canvas id="dimensionCanvas"></canvas>
+  <div class="manga-halftone-overlay"></div>
+  <div class="manga-speedlines-overlay"></div>
+
+  <header class="topbar">
+    <button class="brand" id="homeButton" title="Retour au QG Shōnen">
+      <span class="brand-jp">異次元</span>
+      <span class="brand-mark">M</span>
+      <span>MANGA DIMENSION</span>
+    </button>
+    <div class="status-group">
+      <button class="sound-btn" id="soundToggle" title="Activer/Couper les effets sonores">🔊 SFX ON</button>
+      <div class="status-pill" id="zoneIndicator">PORTAIL CENTRAL</div>
+      <div class="status-pill accent-pill" id="saveStatus">SAUVEGARDE AUTO</div>
+    </div>
+  </header>
+
+  <main class="container" id="game-screen"></main>
+
+  <script src="script.js"></script>
+</body>
+</html>

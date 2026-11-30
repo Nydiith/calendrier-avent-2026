@@ -1,0 +1,241 @@
+:root {
+  --fond-nuit: #1c120e;
+  --surface-bois: #2c1b14;
+  --carte-chaude: #38231a;
+  --texte-creme: #f8efe6;
+  --accent-dore: #e3b261;
+  --accent-vert: #4e8d66;
+  --bordure-chaude: rgba(227, 178, 97, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--fond-nuit);
+  color: var(--texte-creme);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.jeu-conteneur {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.jeu-bandeau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--surface-bois);
+  border: 1px solid var(--bordure-chaude);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.jeu-bandeau h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--accent-dore);
+}
+
+.selecteur-decors {
+  display: flex;
+  gap: 8px;
+}
+
+.bouton-decor {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--bordure-chaude);
+  background-color: var(--carte-chaude);
+  color: var(--texte-creme);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bouton-decor.actif {
+  background-color: var(--accent-dore);
+  color: var(--fond-nuit);
+  border-color: var(--accent-dore);
+}
+
+.compteur-objets {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cadre-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--bordure-chaude);
+  background-color: #140c09;
+  touch-action: manipulation;
+  cursor: default;
+}
+
+.image-decor {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: saturate(0.88) contrast(0.96) brightness(0.94);
+}
+
+.calque-cibles {
+  position: absolute;
+  inset: 0;
+}
+
+.cible-objet {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 48px;
+  min-height: 48px;
+  width: 6%;
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: transparent;
+  padding: 0;
+  cursor: inherit;
+  outline: none;
+}
+
+.cible-objet:hover,
+.cible-objet:focus,
+.cible-objet:focus-visible {
+  cursor: inherit;
+  outline: none;
+}
+
+.cible-objet.trouve {
+  border-color: var(--accent-dore);
+  background-color: rgba(227, 178, 97, 0.22);
+  box-shadow: 0 0 0 3px rgba(78, 141, 102, 0.45);
+}
+
+.liste-objets {
+  background-color: var(--surface-bois);
+  border: 1px solid var(--bordure-chaude);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+
+.liste-objets h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: var(--accent-dore);
+}
+
+#liste-a-trouver {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.item-objet {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: var(--carte-chaude);
+  border: 1px solid var(--bordure-chaude);
+  font-size: 0.95rem;
+}
+
+.item-objet.trouve {
+  background-color: rgba(78, 141, 102, 0.25);
+  border-color: var(--accent-vert);
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+@media (min-width: 1024px) {
+  .jeu-conteneur {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    grid-template-areas:
+      "bandeau bandeau"
+      "scene liste";
+    align-items: start;
+  }
+
+  .jeu-bandeau {
+    grid-area: bandeau;
+  }
+
+  .zone-recherche {
+    grid-area: scene;
+  }
+
+  .liste-objets {
+    grid-area: liste;
+  }
+
+  #liste-a-trouver {
+    flex-direction: column;
+  }
+}
+
+.fin-decor[hidden] {
+  display: none;
+}
+
+.fin-decor {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: var(--carte-chaude);
+  border: 1px solid var(--accent-dore);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.message-fin {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--accent-dore);
+}
+
+.bouton-rejouer {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-vert);
+  background-color: var(--accent-vert);
+  color: var(--texte-creme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.bouton-rejouer:hover {
+  opacity: 0.92;
+}
+
+.bouton-rejouer:active {
+  transform: scale(0.99);
+}

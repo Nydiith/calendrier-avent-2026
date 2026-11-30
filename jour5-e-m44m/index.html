@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Une lettre pour Edéa — Aventure Magique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-house="none">
+  <canvas id="magic-canvas" aria-hidden="true"></canvas>
+
+  <button id="sound-toggle" class="sound-btn" type="button" aria-label="Activer ou couper le son" title="Ambiance sonore">
+    🔊
+  </button>
+
+  <main class="app-container">
+    <header class="progress-header" id="progress-header">
+      <div class="progress-steps">
+        <span class="step-dot active" data-step="1">✦</span>
+        <span class="step-line"></span>
+        <span class="step-dot" data-step="2">✦</span>
+        <span class="step-line"></span>
+        <span class="step-dot" data-step="3">✦</span>
+        <span class="step-line"></span>
+        <span class="step-dot" data-step="4">✦</span>
+        <span class="step-line"></span>
+        <span class="step-dot" data-step="5">✦</span>
+      </div>
+      <p class="chapter-label" id="chapter-label">Prologue</p>
+
+      <div class="adventure-hud" id="adventure-hud" hidden>
+        <span class="hud-pill" id="hud-wand">Baguette : —</span>
+        <span class="hud-pill" id="hud-house">Maison : En attente</span>
+        <button type="button" class="hud-bag-btn" id="open-bag-btn">
+          🎒 Sac (<span id="bag-count">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <section class="parchment-card" id="parchment-card">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <div class="scene-emblem" id="scene-emblem">✉️</div>
+      <h1 class="scene-title" id="scene-title">Le Courrier de Minuit</h1>
+
+      <!-- Zone de texte central façon parchemin magique -->
+      <div class="magic-scroll-frame">
+        <div class="story-text" id="story-text"></div>
+      </div>
+
+      <p class="tap-hint" id="tap-hint">Touche le parchemin pour afficher tout le texte ✨</p>
+
+      <div class="choices-container" id="choices-container"></div>
+    </section>
+  </main>
+
+  <div class="bag-modal-backdrop" id="bag-modal" hidden>
+    <div class="bag-modal" role="dialog" aria-modal="true" aria-labelledby="bag-modal-title">
+      <div class="bag-modal-header">
+        <h2 id="bag-modal-title">🎒 Sac à dos d'Edéa</h2>
+        <button type="button" class="bag-close-btn" id="close-bag-btn" aria-label="Fermer le sac">✕</button>
+      </div>
+      <p class="bag-subtitle">Choisis un objet pour l'utiliser dans cette scène.</p>
+      <div class="bag-items-list" id="bag-items-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

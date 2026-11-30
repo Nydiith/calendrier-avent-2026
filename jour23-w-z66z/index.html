@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jour 23 – Qui est-ce ?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header class="topbar">
+      <div id="progress">Question 1 / 8</div>
+      <div id="score">Score : 0</div>
+    </header>
+
+    <!-- Écran de jeu -->
+    <section id="play">
+      <div class="stage" id="stage" data-level="1">
+        <div class="stage-title">Qui est-ce ?</div>
+        <div class="stage-art" id="stageArt"></div>
+        <div class="reveal-name" id="revealName" hidden></div>
+      </div>
+
+      <ol class="clues" id="clues"></ol>
+
+      <form id="answerForm" autocomplete="off">
+        <input id="answerInput" type="text" placeholder="Ta réponse…"
+               enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button type="submit" class="btn btn-primary">Valider</button>
+      </form>
+
+      <div class="choices" id="choices" hidden></div>
+
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <button id="hintBtn" class="btn" type="button">💡 Indice suivant</button>
+        <button id="skipBtn" class="btn btn-ghost" type="button" hidden>Je passe</button>
+        <button id="nextBtn" class="btn btn-primary" type="button" hidden>Suite ➜</button>
+      </div>
+    </section>
+
+    <!-- Écran de fin -->
+    <section id="end" hidden>
+      <h1>Terminé !</h1>
+      <p class="big-score" id="finalScore"></p>
+      <p id="finalTitle" class="final-title"></p>
+      <p id="finalMessage" class="final-message"></p>
+      <button id="restartBtn" class="btn btn-primary" type="button">Rejouer</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

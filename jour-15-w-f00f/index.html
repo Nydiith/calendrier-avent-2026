@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Créateur de Pouvoir Ultime</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-element="ombre">
+  <div class="hud-cadre">
+    <header class="bandeau-jeu">
+      <div>
+        <span class="etiquette-phase" id="etiquette-phase">01 • INTRODUCTION</span>
+        <h1>Le Créateur de Pouvoir Ultime</h1>
+      </div>
+      <div class="orbe-element-actif" id="orbe-element-actif" aria-hidden="true"></div>
+    </header>
+
+    <!-- ÉCRAN 0 : INTRODUCTION -->
+    <section class="ecran ecran-intro" id="ecran-intro">
+      <div class="hero-accueil">
+        <div class="halo-arriere" aria-hidden="true"></div>
+        <div class="anneau-arriere" aria-hidden="true"></div>
+
+        <div class="hero-texte">
+          <span class="badge-alerte">SYSTÈME D'ÉVEIL • CONSTELLATION DE POUVOIR</span>
+          <h2>Éveille ton pouvoir et affronte les Gardiens</h2>
+          <p class="texte-recit">
+            Relie 5 nœuds de forge (Origine, Élément, Capacité principale, Technique ultime et Contrepartie),
+            observe ton héros changer d'aura en direct, puis entre dans la faille pour un duel tactique.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="bouton-forge bouton-lancer" id="bouton-entrer-forge">Ouvrir la Constellation</button>
+            <span class="indice-lancement">3 Gardiens • 5 nœuds liés • Combat au tour par tour</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grille-regles">
+        <article class="carte-regle">
+          <span class="tag-module">NŒUD 01–02</span>
+          <strong>Origine &amp; Orbe Élémentaire</strong>
+          <p>Définis ta base et lie ton élément : l'aura du héros et la teinte du sanctuaire réagissent en direct.</p>
+        </article>
+        <article class="carte-regle">
+          <span class="tag-module">NŒUD 03–05</span>
+          <strong>Capacité, Ultime &amp; Contrepartie</strong>
+          <p>Compose un kit tactique avec un vrai compromis sur tes PV, ta défense, ta vitesse ou ton énergie.</p>
+        </article>
+        <article class="carte-regle">
+          <span class="tag-module">ARÈNE</span>
+          <strong>Duel de Gardiens</strong>
+          <p>Anticipe les patterns du boss, gère tes temps de recharge, ta garde et sa phase d'Enrage.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 1 : FORGE EN CONSTELLATION -->
+    <section class="ecran" id="ecran-creation" hidden>
+      <div class="banniere-forge">
+        <div class="barre-porteur">
+          <label for="nom-porteur">Pseudo du combattant</label>
+          <input type="text" id="nom-porteur" maxlength="24" placeholder="Pseudo">
+        </div>
+
+        <div class="apercu-hero-forge">
+          <div class="cadre-portrait-forge">
+            <img src="assets/heros.webp" alt="Aperçu du héros" class="portrait-hero-elementaire">
+          </div>
+          <div class="moniteur-infos">
+            <span class="moniteur-label">AURA EN DIRECT</span>
+            <strong id="moniteur-element-texte">Élément : OMBRE (en attente)</strong>
+            <span id="moniteur-progression">0 / 5 nœuds liés</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="disposition-constellation">
+        <aside class="panneau-heros-gauche">
+          <div class="cadre-heros-constellation">
+            <img src="assets/heros.webp" alt="Héros en cours d'éveil" class="portrait-hero-elementaire">
+          </div>
+          <div class="resume-constellation">
+            <span class="moniteur-label">MATRICE DE FORGE</span>
+            <ul class="liste-noeuds-lies" id="liste-noeuds-lies">
+              <li><span>01 Origine</span><strong>—</strong></li>
+              <li><span>02 Élément</span><strong>—</strong></li>
+              <li><span>03 Capacité</span><strong>—</strong></li>
+              <li><span>04 Ultime</span><strong>—</strong></li>
+              <li><span>05 Contrepartie</span><strong>—</strong></li>
+            </ul>
+          </div>
+        </aside>
+
+        <div id="conteneur-etapes" class="pile-etapes"></div>
+      </div>
+
+      <div class="pied-ecran">
+        <p class="statut-forge" id="statut-forge">0 / 5 nœuds activés</p>
+        <div class="groupe-boutons">
+          <button type="button" class="bouton-neutre" id="bouton-retour-intro">Introduction</button>
+          <button type="button" class="bouton-forge" id="bouton-generer" disabled>Sceller le pouvoir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 2 : FICHE DE COMBATTANT STYLE RPG -->
+    <section class="ecran" id="ecran-fiche" hidden>
+      <div class="fiche-rpg-layout">
+        <aside class="colonne-heros-rpg">
+          <div class="cadre-portrait-rpg">
+            <img src="assets/heros.webp" alt="Portrait du combattant" id="image-hero-fiche" class="portrait-hero-elementaire">
+            <div class="hero-element-badge" id="fiche-element-badge-hero">Élément</div>
+          </div>
+
+          <div class="identite-rpg">
+            <span class="sous-etiquette" id="fiche-porteur-lateral">Porteur : Pseudo</span>
+            <h2 id="fiche-titre-pouvoir-lateral">Titre</h2>
+            <span class="pv-badge-lateral" id="fiche-pv-lateral">0 PV MAX</span>
+          </div>
+
+          <div class="constellation-noeuds-fiche" id="constellation-noeuds-fiche"></div>
+        </aside>
+
+        <div class="colonne-details-rpg">
+          <div class="carte-bloc-rpg">
+            <p class="description-pouvoir" id="fiche-description"></p>
+
+            <div class="grille-attributs">
+              <div class="attribut-box">
+                <span>Origine</span>
+                <strong id="fiche-origine"></strong>
+              </div>
+              <div class="attribut-box">
+                <span>Capacité principale</span>
+                <strong id="fiche-capacite"></strong>
+                <small id="fiche-capacite-effet"></small>
+              </div>
+              <div class="attribut-box">
+                <span>Technique ultime</span>
+                <strong id="fiche-ultime"></strong>
+                <small id="fiche-ultime-effet"></small>
+              </div>
+              <div class="attribut-box alerte-box">
+                <span>Contrepartie</span>
+                <strong id="fiche-faiblesse"></strong>
+                <small id="fiche-faiblesse-effet"></small>
+              </div>
+            </div>
+          </div>
+
+          <div class="carte-bloc-rpg">
+            <h3>Matrice de statistiques</h3>
+            <div id="fiche-stats" class="liste-stats"></div>
+            <div class="apercu-affinites">
+              <h4>Affinités élémentaires</h4>
+              <p>Feu &gt; Glace • Glace &gt; Ombre • Ombre &gt; Feu • Foudre et Arcane : polyvalentes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pied-ecran">
+        <button type="button" class="bouton-neutre" id="bouton-modifier">Modifier la forge</button>
+        <button type="button" class="bouton-forge" id="bouton-combattre">Ouvrir la faille (Combat)</button>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 3 : ARÈNE DE COMBAT -->
+    <section class="ecran" id="ecran-combat" hidden>
+      <div class="barre-tour-arene">
+        <span id="compteur-tour-combat">TOUR 01</span>
+        <span id="etat-tactique-combat">Bouclier : Inactif • Capacité : Prête</span>
+      </div>
+
+      <div class="arene-duel">
+        <!-- Combattant joueur -->
+        <article class="carte-combattant carte-joueur">
+          <div class="en-tete-combattant">
+            <div>
+              <span class="role-badge">PORTEUR</span>
+              <h2 id="combat-nom-joueur">Pseudo</h2>
+            </div>
+            <span class="badge-element-combat" id="combat-element-joueur">Élément</span>
+          </div>
+
+          <div class="cadre-portrait-hero-combat">
+            <img src="assets/heros.webp" alt="Portrait du combattant" id="image-hero-combat" class="portrait-hero-elementaire">
+          </div>
+
+          <div class="resume-pouvoir-combat">
+            <strong id="combat-nom-pouvoir">Pouvoir</strong>
+            <span id="combat-affinite-info">Affinité</span>
+          </div>
+
+          <div class="jauge-groupe">
+            <div class="jauge-label">
+              <span>PV</span>
+              <strong id="pv-joueur-texte">0 / 0</strong>
+            </div>
+            <div class="jauge-piste">
+              <div class="jauge-remplissage pv-joueur" id="pv-joueur-barre"></div>
+            </div>
+          </div>
+
+          <div class="jauge-groupe">
+            <div class="jauge-label">
+              <span>Charge Ultime</span>
+              <strong id="charge-joueur-texte">0 %</strong>
+            </div>
+            <div class="jauge-piste">
+              <div class="jauge-remplissage charge-joueur" id="charge-joueur-barre"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Centre VS -->
+        <div class="centre-vs">
+          <span>VS</span>
+        </div>
+
+        <!-- Boss adverse -->
+        <article class="carte-combattant carte-boss">
+          <div class="en-tete-combattant">
+            <div>
+              <span class="role-badge boss-badge">GARDIEN DE FAILLE</span>
+              <h2 id="combat-nom-boss">Boss</h2>
+            </div>
+            <span class="badge-element-combat boss-elem" id="combat-element-boss">Élément</span>
+          </div>
+
+          <div class="cadre-portrait-boss">
+            <img id="image-boss" src="" alt="Portrait du boss">
+          </div>
+
+          <div class="jauge-groupe">
+            <div class="jauge-label">
+              <span>PV</span>
+              <strong id="pv-boss-texte">0 / 0</strong>
+            </div>
+            <div class="jauge-piste">
+              <div class="jauge-remplissage pv-boss" id="pv-boss-barre"></div>
+            </div>
+          </div>
+
+          <div class="bulle-intention">
+            <span>Prochaine action :</span>
+            <strong id="intention-boss">...</strong>
+          </div>
+        </article>
+      </div>
+
+      <div class="barre-competences" id="actions-combat">
+        <button type="button" class="slot-action" id="action-attaque">
+          <span class="slot-index">01</span>
+          <strong>Frappe Élémentaire</strong>
+          <small id="desc-attaque">Dégâts selon affinité • Monte l'Ultime</small>
+        </button>
+
+        <button type="button" class="slot-action" id="action-capacite">
+          <span class="slot-index">02</span>
+          <strong id="libelle-bouton-capacite">Capacité</strong>
+          <small id="desc-capacite">Effet tactique • Recharge 2t</small>
+        </button>
+
+        <button type="button" class="slot-action" id="action-garde">
+          <span class="slot-index">03</span>
+          <strong>Garde &amp; Canalisation</strong>
+          <small>Réduit fortement le prochain coup • Soin + Charge</small>
+        </button>
+
+        <button type="button" class="slot-action slot-ultime" id="action-ultime" disabled>
+          <span class="slot-index">04</span>
+          <strong id="libelle-bouton-ultime">Ultime</strong>
+          <small id="desc-ultime">Requiert 100 % de charge</small>
+        </button>
+      </div>
+
+      <div class="journal-duel" id="journal-combat" aria-live="polite"></div>
+
+      <div class="bilan-combat" id="bilan-combat" hidden></div>
+
+      <div class="pied-ecran" id="fin-combat-actions" hidden>
+        <button type="button" class="bouton-neutre" id="bouton-rejouer-combat">Nouvel adversaire</button>
+        <button type="button" class="bouton-forge" id="bouton-nouveau-pouvoir">Reforger un pouvoir</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

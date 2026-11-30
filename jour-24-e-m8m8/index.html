@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeu d'objets cachés — Décors de Noël</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="jeu-conteneur">
+    <header class="jeu-bandeau">
+      <h1>Objets cachés de Noël</h1>
+      <div class="selecteur-decors" role="tablist" aria-label="Choisir un décor">
+        <button type="button" class="bouton-decor actif" data-decor="noel-decor-1">Décor 1</button>
+        <button type="button" class="bouton-decor" data-decor="noel-decor-2">Décor 2</button>
+        <button type="button" class="bouton-decor" data-decor="noel-decor-3">Décor 3</button>
+      </div>
+      <p class="compteur-objets" id="compteur-objets">Trouvés : 0 / 3</p>
+    </header>
+
+    <section class="zone-recherche">
+      <div class="cadre-scene" id="cadre-scene">
+        <img
+          id="image-decor"
+          src="assets/noel-decor-1.webp"
+          alt="Décor de Noël pour recherche d'objets"
+          class="image-decor"
+        />
+        <div class="calque-cibles" id="calque-cibles"></div>
+      </div>
+    </section>
+
+    <aside class="liste-objets">
+  <h2>À trouver</h2>
+  <ul id="liste-a-trouver"></ul>
+  <div class="fin-decor" id="fin-decor" hidden>
+    <p class="message-fin" id="message-fin">Bravo, tous les objets de ce décor sont trouvés !</p>
+    <button type="button" class="bouton-rejouer" id="bouton-rejouer">Rejouer ce décor</button>
+  </div>
+</aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
