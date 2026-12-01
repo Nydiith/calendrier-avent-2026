@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jeux de réflexe — William</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <button class="brand" id="homeBtn" type="button">
+      <span class="brand-dot"></span>
+      <span>JEUX DE REFLEXE</span>
+    </button>
+
+    <div class="hud-right">
+      <span class="pill-cumul" id="cumulBadge">Cumul : 0 pts</span>
+      <button class="btn-top" id="topMenuBtn" type="button">Menu</button>
+      <button class="btn-top" id="sfxBtn" type="button">Son : ON</button>
+    </div>
+  </header>
+
+  <main class="stage" id="app"></main>
+
+  <script src="script.js"></script>
+</body>
+</html>

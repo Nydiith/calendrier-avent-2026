@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odyssée Stellaire — Exploration & Mini-Jeux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Écran de décollage -->
+  <section class="launch-screen" id="launchScreen">
+    <img class="launch-bg" src="assets/decollage-vaisseau.jpg" alt="Vaisseau prêt au décollage" />
+    <div class="launch-scrim"></div>
+    <div class="launch-content">
+      <p class="launch-tag">BASE SPATIALE • PRÊT AU LANCEMENT</p>
+      <h1 class="launch-title">ODYSÉE STELLAIRE</h1>
+      <p class="launch-sub">
+        Bienvenue astronaute <strong>Edéa</strong> ! <br />
+        Décolle, choisis une planète sur la carte, pose-toi ou lance le mini-jeu de chaque monde !
+      </p>
+      <button class="launch-btn" id="launchBtn" type="button">DÉCOLLAGE</button>
+      <div class="launch-progress" id="launchStatus">MOTEURS EN VEILLE</div>
+    </div>
+  </section>
+
+  <!-- Scène spatiale -->
+  <div class="space-app hidden" id="spaceApp">
+    <div class="alert-banner hidden" id="alertBanner" role="alert">
+      <span class="alert-badge">ALERTE</span>
+      <span id="alertText">Attention, traversée d'une ceinture d'astéroïdes !</span>
+    </div>
+
+    <div class="layer-nebula" id="layerNebula"></div>
+    <canvas class="layer-stars" id="starsCanvas"></canvas>
+
+    <div class="layer-orbit" id="layerOrbit">
+      <div class="planet-crop-wrap" id="planetCropWrap">
+        <img id="orbitImg" src="" alt="" />
+      </div>
+    </div>
+
+    <div class="layer-surface is-hidden" id="layerSurface">
+      <img id="surfaceImg" src="" alt="" />
+    </div>
+
+    <div class="layer-canopy" id="layerCanopy"></div>
+
+    <svg class="layer-hull-frame" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+      <path class="hull-strut" d="M0 0 L220 210 L220 690 L0 900" />
+      <path class="hull-strut" d="M1600 0 L1380 210 L1380 690 L1600 900" />
+      <path class="hull-arc" d="M150 865 Q800 770 1450 865" />
+    </svg>
+
+    <div class="hud">
+      <header class="hud-top">
+        <div class="hud-chip">
+          <span>ALTITUDE</span>
+          <strong id="hudAltitude">ORBITE</strong>
+        </div>
+        <div class="hud-chip">
+          <span>DESTINATION</span>
+          <strong id="hudDest">PLANÈTE À ANNEAUX</strong>
+        </div>
+        <div class="hud-controls">
+          <button class="hud-btn accent" id="openChartBtn" type="button">CARTE DES PLANÈTES</button>
+          <button class="hud-btn warn" id="triggerAlertBtn" type="button">ALERTE ASTÉROÏDES</button>
+          <button class="hud-btn" id="relaunchBtn" type="button">PAS DE TIR</button>
+        </div>
+      </header>
+
+      <footer class="hud-bottom">
+        <div class="info-pod">
+          <div class="pod-kicker" id="podKicker">ORBITE</div>
+          <h2 id="podTitle">Planète à Anneaux</h2>
+          <p id="podDesc"></p>
+        </div>
+
+        <div class="flight-actions">
+          <button class="flight-btn minigame" id="openGamePreviewBtn" type="button">MINI-JEU</button>
+          <button class="flight-btn land" id="landBtn" type="button">SE POSER</button>
+          <button class="flight-btn chart" id="quickMapBtn" type="button">CARTE</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Carte des planètes -->
+    <div class="chart-overlay hidden" id="chartOverlay" role="dialog" aria-modal="true" aria-labelledby="chartHeading">
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <span class="chart-eyebrow">CARTE DE NAVIGATION</span>
+            <h2 id="chartHeading">Choisis ta destination</h2>
+          </div>
+          <button class="hud-btn" id="closeChartBtn" type="button">FERMER</button>
+        </div>
+
+        <svg class="solar-map-svg" viewBox="0 0 1020 440" role="img" aria-label="Carte des mondes">
+          <defs>
+            <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff7b2" />
+              <stop offset="55%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="iceGrad" x1="20%" y1="15%" x2="80%" y2="85%">
+              <stop offset="0%" stop-color="#bae6fd" />
+              <stop offset="55%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#1e3a8a" />
+            </linearGradient>
+            <linearGradient id="sandGrad" x1="20%" y1="15%" x2="80%" y2="85%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="55%" stop-color="#d97706" />
+              <stop offset="100%" stop-color="#78350f" />
+            </linearGradient>
+            <linearGradient id="ringPlanetGrad" x1="20%" y1="15%" x2="80%" y2="85%">
+              <stop offset="0%" stop-color="#fef3c7" />
+              <stop offset="60%" stop-color="#b45309" />
+              <stop offset="100%" stop-color="#451a03" />
+            </linearGradient>
+            <linearGradient id="jupGrad" x1="20%" y1="15%" x2="80%" y2="85%">
+              <stop offset="0%" stop-color="#fed7aa" />
+              <stop offset="55%" stop-color="#ea580c" />
+              <stop offset="100%" stop-color="#7c2d12" />
+            </linearGradient>
+          </defs>
+
+          <g fill="none" stroke="rgba(125, 211, 252, 0.2)" stroke-width="1.5" stroke-dasharray="5 6">
+            <circle cx="150" cy="220" r="110" />
+            <circle cx="150" cy="220" r="245" />
+            <circle cx="150" cy="220" r="415" />
+            <circle cx="150" cy="220" r="590" />
+            <circle cx="150" cy="220" r="760" />
+          </g>
+
+          <g class="map-planet" data-target="sun" tabindex="0" role="button">
+            <circle cx="150" cy="220" r="64" fill="url(#sunGrad)" />
+            <circle cx="150" cy="220" r="34" fill="#fbbf24" stroke="#fef08a" stroke-width="2" />
+            <text x="150" y="276" class="map-label">SOLEIL (MORPION)</text>
+          </g>
+
+          <g class="map-planet" data-target="ice" tabindex="0" role="button">
+            <circle cx="345" cy="220" r="30" fill="url(#iceGrad)" stroke="#bae6fd" stroke-width="2" />
+            <text x="345" y="270" class="map-label">GLACE (GEMMES)</text>
+          </g>
+
+          <g class="map-planet" data-target="sand" tabindex="0" role="button">
+            <circle cx="535" cy="220" r="30" fill="url(#sandGrad)" stroke="#fde68a" stroke-width="2" />
+            <text x="535" y="270" class="map-label">DÉSERT (DUNES)</text>
+          </g>
+
+          <g class="map-planet" data-target="rings" tabindex="0" role="button">
+            <ellipse cx="730" cy="220" rx="58" ry="15" transform="rotate(-16 730 220)" fill="none" stroke="#fcd34d" stroke-width="4" opacity="0.9" />
+            <circle cx="730" cy="220" r="31" fill="url(#ringPlanetGrad)" stroke="#fef3c7" stroke-width="2" />
+            <text x="730" y="272" class="map-label">ANNEAUX (MOTS)</text>
+          </g>
+
+          <g class="map-planet" data-target="jupiter" tabindex="0" role="button">
+            <circle cx="915" cy="220" r="38" fill="url(#jupGrad)" stroke="#fdba74" stroke-width="2" />
+            <path d="M882 210 Q915 218 948 210" fill="none" stroke="#ffedd5" stroke-width="2.5" opacity="0.7" />
+            <path d="M884 229 Q915 221 946 229" fill="none" stroke="#fb923c" stroke-width="3" opacity="0.8" />
+            <text x="915" y="278" class="map-label">JUPITER (VRAI/FAUX)</text>
+          </g>
+        </svg>
+
+        <p class="chart-hint">En vol ou à l'atterrissage, une ceinture d'astéroïdes ou un trou noir peut surgir par surprise !</p>
+      </div>
+    </div>
+
+    <!-- Aperçu du mini-jeu -->
+    <div class="preview-overlay hidden" id="previewOverlay" role="dialog" aria-modal="true">
+      <div class="preview-card">
+        <span class="chart-eyebrow" id="previewTag">MINI-JEU</span>
+        <h2 id="previewTitle">Titre</h2>
+        <div class="preview-box" id="previewArtwork">Aperçu</div>
+        <p class="preview-summary" id="previewSummary"></p>
+        <div class="preview-actions">
+          <button class="launch-btn small" id="enterGameBtn" type="button">JOUER</button>
+          <button class="hud-btn" id="closePreviewBtn" type="button">RETOUR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Console des mini-jeux -->
+    <div class="arcade-overlay hidden" id="arcadeOverlay" role="dialog" aria-modal="true">
+      <div class="arcade-console">
+        <div class="arcade-top">
+          <div>
+            <span class="arcade-badge">MINI-JEU DE LA PLANÈTE</span>
+            <h2 id="arcadeTitle">Mini-Jeu</h2>
+          </div>
+          <div class="arcade-hud" id="arcadeHud"></div>
+          <button class="hud-btn" id="quitArcadeBtn" type="button">QUITTER</button>
+        </div>
+
+        <div class="rules-screen" id="rulesScreen">
+          <h3>Règles du jeu</h3>
+          <p id="rulesText"></p>
+          <button class="launch-btn small" id="startArcadeBtn" type="button">COMMENCER</button>
+        </div>
+
+        <div class="game-container hidden" id="gameContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
