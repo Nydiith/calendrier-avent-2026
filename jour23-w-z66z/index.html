@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Réveil du Multivers — Escape Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-intro">
+  <div id="app" class="dream-app">
+    <!-- Arrière-plan avec parallaxe -->
+    <div class="parallax-stage" id="parallaxStage">
+      <img id="sceneBg" class="scene-bg" src="assets/intro-reve.jpg" alt="Scène du rêve" />
+      <div class="scene-vignette" id="sceneVignette"></div>
+      <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+      <div class="hotspots-layer" id="hotspotsLayer"></div>
+    </div>
+
+    <!-- Barre supérieure discrète -->
+    <header class="top-hud">
+      <div class="world-pill">
+        <span class="world-chapter" id="worldChapter">ACTE I</span>
+        <strong class="world-name" id="worldName">L'Assoupissement</strong>
+      </div>
+
+      <div class="fragments-track" id="fragmentsTrack" aria-label="Fragments d'éveil">
+        <span class="frag-dot" data-frag="steel" title="Fragment d'Ingénierie"></span>
+        <span class="frag-dot" data-frag="astral" title="Fragment Astral"></span>
+        <span class="frag-dot" data-frag="quantum" title="Fragment Quantique"></span>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="ghost-btn" id="resetBtn">Recommencer</button>
+      </div>
+    </header>
+
+    <!-- Bandeau narratif fluide en bas -->
+    <section class="narrative-strip" id="narrativeStrip">
+      <div class="hero-avatar-slot" id="heroAvatarSlot">
+        <img
+          id="heroImg"
+          src="assets/hero-william.png"
+          alt="Portrait de William"
+          class="hero-img hidden"
+        />
+        <svg id="heroFallbackSvg" class="hero-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="williamAura" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#ea580c" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="rgba(24, 18, 12, 0.85)" stroke="url(#williamAura)" stroke-width="2" />
+          <circle cx="32" cy="24" r="10" fill="#e7c6a5" />
+          <path d="M21 21 Q32 10 43 21 Q39 16 32 16 Q25 16 21 21 Z" fill="#3b2618" />
+          <path d="M16 54 Q20 39 32 39 Q44 39 48 54" fill="#2c3545" stroke="url(#williamAura)" stroke-width="1.5" />
+        </svg>
+      </div>
+
+      <div class="narrative-copy">
+        <span class="speaker-tag" id="speakerTag">WILLIAM • RÊVE LUCIDE</span>
+        <p class="dialogue-text" id="dialogueText">
+          Le soir tombe sur le bureau. Le casque posé près du carnet résonne doucement, et la pièce bascule dans une autre dimension.
+        </p>
+      </div>
+
+      <button type="button" class="primary-action-btn" id="primaryActionBtn">
+        Plonger dans le rêve
+      </button>
+    </section>
+
+    <!-- Tiroir d'inventaire flottant -->
+    <aside class="inventory-dock" id="inventoryDock" aria-label="Inventaire">
+      <span class="inv-label">Inventaire</span>
+      <div class="inv-items" id="invItems">
+        <span class="inv-empty">Aucun objet collecté</span>
+      </div>
+    </aside>
+
+    <!-- Fenêtre d'énigme / inspection -->
+    <div class="puzzle-modal hidden" id="puzzleModal" role="dialog" aria-modal="true" aria-labelledby="puzzleTitle">
+      <div class="puzzle-card">
+        <div class="puzzle-header">
+          <div>
+            <span class="puzzle-kicker" id="puzzleKicker">MÉCANISME</span>
+            <h2 id="puzzleTitle">Titre de l'énigme</h2>
+          </div>
+          <button type="button" class="ghost-btn" id="closePuzzleBtn">Fermer</button>
+        </div>
+        <div class="puzzle-body" id="puzzleBody"></div>
+        <p class="puzzle-feedback" id="puzzleFeedback"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

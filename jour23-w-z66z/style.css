@@ -1,0 +1,756 @@
+:root {
+  --bg-base: #120d09;
+  --surface: rgba(24, 17, 12, 0.84);
+  --surface-strong: rgba(20, 14, 10, 0.95);
+  --ink: #f7efe4;
+  --muted: #cbbba6;
+  --accent: #e59a3c;
+  --accent-soft: rgba(229, 154, 60, 0.22);
+  --border: rgba(247, 239, 228, 0.18);
+  --ok: #58b886;
+  --warn: #df6b57;
+}
+
+body.theme-intro {
+  --bg-base: #120d09;
+  --accent: #e59a3c;
+  --accent-soft: rgba(229, 154, 60, 0.24);
+}
+
+body.theme-atelier {
+  --bg-base: #17100b;
+  --accent: #d97b38;
+  --accent-soft: rgba(217, 123, 56, 0.26);
+}
+
+body.theme-sanctuaire {
+  --bg-base: #0c1713;
+  --accent: #d4a84f;
+  --accent-soft: rgba(212, 168, 79, 0.24);
+}
+
+body.theme-labo {
+  --bg-base: #190e0d;
+  --accent: #dc5f46;
+  --accent-soft: rgba(220, 95, 70, 0.25);
+}
+
+body.theme-nexus {
+  --bg-base: #140c18;
+  --accent: #e8b352;
+  --accent-soft: rgba(232, 179, 82, 0.26);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-base);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  transition: background 0.7s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.dream-app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Scène parallaxe */
+.parallax-stage {
+  position: absolute;
+  inset: -3.5%;
+  width: 107%;
+  height: 107%;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+.parallax-stage.is-fading {
+  opacity: 0.15;
+}
+
+.scene-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.06) contrast(1.04);
+}
+
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 45%, rgba(8, 6, 5, 0.68) 100%),
+    linear-gradient(to top, rgba(10, 8, 6, 0.88) 0%, transparent 34%, rgba(10, 8, 6, 0.55) 100%);
+  pointer-events: none;
+}
+
+.ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Points d'interaction intégrés au décor */
+.hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+}
+
+.hotspot-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(18, 13, 10, 0.72);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+
+.hotspot-node::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  animation: pulseRing 2.2s infinite ease-in-out;
+}
+
+.hotspot-node:hover {
+  transform: translate(-50%, -54%) scale(1.04);
+  background: var(--accent-soft);
+  border-color: var(--ink);
+}
+
+.hotspot-node.solved {
+  border-color: rgba(88, 184, 134, 0.65);
+  opacity: 0.82;
+}
+
+.hotspot-node.solved::before {
+  background: var(--ok);
+  box-shadow: none;
+  animation: none;
+}
+
+@keyframes pulseRing {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.65; }
+}
+
+/* HUD supérieur */
+.top-hud {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px clamp(16px, 3vw, 32px);
+  pointer-events: none;
+}
+
+.top-hud > * {
+  pointer-events: auto;
+}
+
+.world-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.world-chapter {
+  font-family: "Cinzel", serif;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.world-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fragments-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+
+.frag-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.frag-dot.active {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  transform: scale(1.18);
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ghost-btn,
+.primary-action-btn {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.ghost-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+.ghost-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.primary-action-btn {
+  background: var(--accent);
+  color: #140e09;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.primary-action-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.primary-action-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Bandeau narratif */
+.narrative-strip {
+  position: fixed;
+  left: clamp(14px, 3vw, 32px);
+  right: clamp(14px, 3vw, 32px);
+  bottom: 72px;
+  z-index: 12;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
+}
+
+.hero-avatar-slot {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--accent);
+}
+
+.hero-img,
+.hero-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.narrative-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.speaker-tag {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.dialogue-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+/* Inventaire flottant */
+.inventory-dock {
+  position: fixed;
+  left: clamp(14px, 3vw, 32px);
+  bottom: 16px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  max-width: calc(100% - 28px);
+  overflow-x: auto;
+}
+
+.inv-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.inv-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inv-empty {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.inv-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Fenêtre d'énigme */
+.puzzle-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(8, 6, 5, 0.76);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.puzzle-card {
+  width: min(680px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+}
+
+.puzzle-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.puzzle-kicker {
+  font-family: "Cinzel", serif;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.puzzle-header h2 {
+  margin: 4px 0 0;
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+}
+
+.puzzle-feedback {
+  min-height: 20px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+/* Énigme 1 : Générateurs de l'Atelier */
+.reactor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.reactor-bank {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+}
+
+.reactor-bank label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.reactor-val {
+  font-family: "Cinzel", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.reactor-bank input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Énigme 2 : Anneaux du Sanctuaire */
+.astrolabe-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.astrolabe-wheel {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: radial-gradient(circle, rgba(212, 168, 79, 0.12) 0%, rgba(12, 23, 19, 0.65) 75%);
+  touch-action: none;
+  user-select: none;
+}
+
+.ring-layer {
+  position: absolute;
+  inset: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(var(--deg, 0deg));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ring-outer {
+  width: 220px;
+  height: 220px;
+  border: 3px solid rgba(212, 168, 79, 0.55);
+}
+
+.ring-mid {
+  width: 156px;
+  height: 156px;
+  border: 3px dashed rgba(212, 168, 79, 0.55);
+}
+
+.ring-inner {
+  width: 94px;
+  height: 94px;
+  border: 3px solid rgba(247, 239, 228, 0.55);
+}
+
+.ring-marker {
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.ring-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Énigme 3 : Balance Quantique & Fioles */
+.scale-tray-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.scale-pan {
+  min-height: 82px;
+  border-radius: 16px;
+  border: 1px dashed var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.scale-vs {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.vial-pool {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.vial-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease;
+}
+
+.vial-card img {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.vial-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.vial-card.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.vial-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vial-chip img {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Énigme 4 : Nexus Final */
+.nexus-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.nexus-field {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.nexus-field label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.nexus-field input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+  font-family: "Cinzel", serif;
+  font-size: 15px;
+  text-align: center;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+@media (max-width: 720px) {
+  .narrative-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    bottom: 66px;
+  }
+
+  .reactor-grid,
+  .nexus-inputs,
+  .scale-tray-row {
+    grid-template-columns: 1fr;
+  }
+
+  .scale-vs {
+    text-align: center;
+  }
+}
+
+@media (max-width: 540px) {
+  .vial-pool {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Bandeau épuré quand un monde est déverrouillé */
+.narrative-strip.is-compact-cta {
+  justify-content: center;
+  padding: 12px 20px;
+}
+
+.narrative-strip.is-compact-cta .hero-avatar-slot,
+.narrative-strip.is-compact-cta .narrative-copy {
+  display: none;
+}
+
+/* Écran central noir pailleté de transition */
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #050406;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.sparkle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.transition-box {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  text-align: center;
+  background: rgba(14, 10, 8, 0.78);
+  border: 1px solid rgba(245, 210, 140, 0.28);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 28px 26px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+}
+
+.transition-kicker {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.transition-story {
+  margin: 0 0 22px;
+  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+  line-height: 1.68;
+  color: var(--ink);
+}
